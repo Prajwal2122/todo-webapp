@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container" id="main-container">
+        <header>
+            <h1><i class="fas fa-tasks"></i> TodoMaster <span class="version">v2.0</span></h1>
+            <div class="stats">
+                <span id="total-tasks">0 tasks</span>
+                <span id="completed-tasks">0 done</span>
+            </div>
+        </header>
+
+        <div class="top-controls">
+            <button id="theme-toggle"><i class="fas fa-moon"></i> Dark Mode</button>
+        </div>
+
+        <div class="add-task">
+            <select id="category-select">
+                <option value="work">Work</option>
+                <option value="personal" selected>Personal</option>
+                <option value="shopping">Shopping</option>
+                <option value="other">Other</option>
+            </select>
+            <input type="text" id="task-input" placeholder="What needs to be done?" autofocus>
+            <select id="priority-select">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
+            <input type="date" id="due-date">
+            <input type="time" id="reminder-time">
+            <button id="add-btn"><i class="fas fa-plus"></i> Add</button>
+            <button id="share-btn"><i class="fas fa-share"></i></button>
+        </div>
+
+        <div class="filters">
+            <select id="category-filter">
+                <option value="all">All Categories</option>
+                <option value="work">Work</option>
+                <option value="personal">Personal</option>
+                <option value="shopping">Shopping</option>
+                <option value="other">Other</option>
+            </select>
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <ul id="task-list"></ul>
+
+        <div class="actions">
+            <button id="clear-completed">Clear Completed</button>
+            <button id="export-btn">Export Tasks</button>
+            <button id="import-btn">Import Tasks</button>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+<script>
+    // Simple script to handle theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        document.body.classList.toggle('dark-mode');
+        this.querySelector('i').classList.toggle('fa-sun');
+        this.querySelector('i').classList.toggle('fa-moon');
+    });
+    // Simple script to handle task input focus
+    document.getElementById('task-input').addEventListener('focus', function() {
+        this.placeholder = "Type your task here...";
+    });
+    document.getElementById('task-input').addEventListener('blur', function() {
+        this.placeholder = "What needs to be done?";
+    });
+    // Simple script to handle category selection
+    document.getElementById('category-select').addEventListener('change', function() {
+        console.log("Category changed to: " + this.value);
+    });
+    // Simple script to handle priority selection
+    document.getElementById('priority-select').addEventListener('change', function() {
+        console.log("Priority changed to: " + this.value);
+    });
+    // Simple script to handle date input
+    document.getElementById('due-date').addEventListener('change', function() {
+        console.log("Due date set to: " + this.value);
+    });
+    // Simple script to handle reminder time input
+    document.getElementById('reminder-time').addEventListener('change', function() {
+        console.log("Reminder time set to: " + this.value);
+    });
+    // Simple script to handle add button click
+    document.getElementById('add-btn').addEventListener('click', function() {   
+        const taskInput = document.getElementById('task-input');
+        if (taskInput.value.trim() === "") {
+            alert("Please enter a task.");
+            return;
+        }
+        console.log("Task added: " + taskInput.value);
+        taskInput.value = ""; // Clear input after adding
+    });
+    // Simple script to handle share button click
+    document.getElementById('share-btn').addEventListener('click', function() {
+        alert("Sharing feature is not implemented yet.");
+    }); 
+    // Simple script to handle clear completed button click
+    document.getElementById('clear-completed').addEventListener('click', function()
+    {
+        console.log("Clear completed tasks feature is not implemented yet.");
+    });
+    // Simple script to handle export button click
+    document.getElementById('export-btn').addEventListener('click', function() {    
+        alert("Export feature is not implemented yet.");
+    });
+    // Simple script to handle import button click
+    document.getElementById('import-btn').addEventListener('click', function() {
+        alert("Import feature is not implemented yet.");
+    });
+    // Simple script to handle category filter change
+    document.getElementById('category-filter').addEventListener('change', function() {  
+        console.log("Category filter changed to: " + this.value);
+    });
+    // Simple script to handle filter button clicks
+    document.querySelectorAll('.filter-btn').forEach(button => {                
+        button.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            console.log("Filter changed to: " + this.dataset.filter);
+        });
+    }); 
